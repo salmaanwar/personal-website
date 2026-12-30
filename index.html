@@ -14,10 +14,10 @@
 <body>
   <!-- Text in [brackets] is a placeholder. Replace each "#" with the real link. -->
   <header class="nav">
-    <a class="logo" href="./" aria-label="Home"><img src="S.svg" alt=""></a>
+    <a class="logo" href="index.html" aria-label="Home"><img src="S.svg" alt=""></a>
     <nav aria-label="Main">
-      <a href="#">[Link 1]</a>
-      <a href="#">[Link 2]</a>
+      <a href="#">Behance</a><!-- TODO: Behance URL -->
+      <button type="button" class="insta" aria-haspopup="dialog">Instagram</button>
       <a href="#">About Me</a>
     </nav>
   </header>
@@ -25,23 +25,48 @@
   <main>
     <h1>
       Hello, I’m <a href="#">Salma</a>.<br>
-      A [What You Do] &amp; [Second Skill] Designer Based in [Your City] —<br>
-      Selected Projects:
-      <a href="#">[Project 1]</a> /
-      <a href="#">[Project 2]</a> /
-      <a href="#">[Project 3]</a> /
-      <a href="#">[Project 4]</a> /
-      <a href="#">[Project 5]</a> /
-      <a href="#">[Project 6]</a> /
-      <a href="#">More</a>
+      I design solutions.<br>
+      <br>
+      <span class="projects">Selected Projects:
+      <a href="#">KFCRIS</a>&nbsp;/
+      <a href="#">Pokki</a>&nbsp;/
+      <a href="#">glowmore</a>&nbsp;/
+      <a href="#">AQ Metro</a>&nbsp;/
+      <a href="#">būnn</a>&nbsp;/
+      <a href="#">lecker</a>&nbsp;/
+      <a href="#">aleef</a>&nbsp;/
+      <a href="#">tabeq</a>&nbsp;/
+      <a href="#">login</a>&nbsp;/
+      <a href="#">Growth</a>&nbsp;/
+      <a href="#">yamm</a>&nbsp;/
+      <span class="nda"><button type="button" aria-describedby="nda-tip">nera</button><span class="tip" id="nda-tip" role="tooltip"><img src="nda.svg" alt="">NDA protected shhh</span></span>&nbsp;/
+      <a href="#">more...</a></span>
     </h1>
   </main>
 
   <footer>
     <img class="mark" src="S.svg" alt="">
     <p>All rights reserved<br>©2026 Salma</p>
-    <p>[your@email]</p>
-    <p><a href="#">[Link 1]</a><br><a href="#">[Link 2]</a></p>
+    <p class="email"><a href="mailto:salmaahmedanwar@gmail.com">salmaahmedanwar@gmail.com</a></p>
+    <p><a href="#">Behance</a><br><a href="#">LinkedIn</a></p><!-- TODO: Behance and LinkedIn URLs -->
   </footer>
+  <dialog class="ask" aria-labelledby="ask-title">
+    <form>
+      <button type="button" class="close" aria-label="Close">×</button>
+      <h2 id="ask-title" aria-live="polite"></h2>
+      <div class="choices">
+        <button type="button" data-answer="yes">Yes</button>
+        <button type="button" data-answer="no">No</button>
+      </div>
+      <div class="reply" hidden>
+        <textarea rows="4" maxlength="600" required aria-labelledby="ask-title" placeholder="Type your answer"></textarea>
+        <button type="submit">Send</button>
+        <p class="note" role="status"></p>
+      </div>
+      <a class="handle" target="_blank" rel="noopener" hidden></a>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
