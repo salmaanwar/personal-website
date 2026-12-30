@@ -101,3 +101,53 @@ function placeTip() {
 }
 nda.addEventListener('pointerenter', placeTip);
 nda.addEventListener('focusin', placeTip);
+
+// Project logos: icons/<data-icon>.svg, or .png if there is no svg.
+// On hover the logo replaces the cursor. No file = the normal hand cursor stays.
+const icon = document.createElement('img');
+icon.className = 'project-icon';
+icon.alt = '';
+document.body.append(icon);
+const hideIcon = () => icon.classList.remove('show');
+
+document.querySelectorAll('[data-icon]').forEach((link) => {
+  let src, ratio;
+  const load = (types) => {
+    const [type, ...rest] = types;
+    if (!type) return;
+    const image = new Image();
+    image.onload = () => {
+      src = image.src;
+      ratio = image.naturalWidth / image.naturalHeight;
+      link.classList.add('has-icon');
+    };
+    image.onerror = () => load(rest);
+    image.src = `icons/${link.dataset.icon}.${type}`;
+  };
+  load(['svg', 'png']);
+
+  // Centre the logo on a point, but never let it run off the sides
+  const showIcon = (x, y) => {
+    if (!src) return;
+    if (icon.src !== src) icon.src = src;
+    icon.style.setProperty('--scale', link.dataset.scale || 1);
+    const width = icon.offsetHeight * ratio;
+    const half = width / 2 + 8;
+    icon.style.width = `${width}px`;
+    icon.style.left = `${Math.min(Math.max(x, half), document.documentElement.clientWidth - half)}px`;
+    icon.style.top = `${y}px`;
+    icon.classList.add('show');
+  };
+  const follow = (event) => showIcon(event.clientX, event.clientY);
+  link.addEventListener('pointerenter', follow);
+  link.addEventListener('pointermove', follow);
+  link.addEventListener('pointerleave', hideIcon);
+
+  // Keyboard users: show it above the name
+  link.addEventListener('focus', () => {
+    if (!link.matches(':focus-visible') || link.matches(':hover')) return;
+    const box = link.getBoundingClientRect();
+    showIcon(box.left + box.width / 2, box.top - icon.offsetHeight / 2);
+  });
+  link.addEventListener('blur', () => { if (!link.matches(':hover')) hideIcon(); });
+});
