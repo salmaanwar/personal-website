@@ -151,3 +151,14 @@ document.querySelectorAll('[data-icon]').forEach((link) => {
   });
   link.addEventListener('blur', () => { if (!link.matches(':hover')) hideIcon(); });
 });
+
+// The S tumbles in the first time it is seen (skipped for people who prefer less motion)
+const mark = document.querySelector('.mark');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  mark.classList.add('roll');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    mark.classList.add('in');
+    observer.disconnect();
+  }, { threshold: 0.6 }).observe(mark);
+}
